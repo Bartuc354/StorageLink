@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StorageLink 1.6.14-qol - Manual</title><style>
+<title>StorageLink 1.7.2 - Manual</title><style>
 :root{--bg:#0f1216;--panel:#161b22;--panel2:#1c232c;--line:#2a333e;--text:#d6dde5;--muted:#8b98a7;--accent:#e8a93b;--accent2:#5fb3f0;--ok:#4cc38a;--bad:#ef5b5b;--warn:#e6c35c;--code:#0b0e12}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
@@ -32,7 +32,7 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 @media (max-width:900px){nav#toc{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:20px}}
 @media print{nav#toc{display:none}main{margin:0}}
  dt{margin-top:12px} dd{margin-left:18px;color:var(--text)}</style></head>
-<body><nav id="toc"><h2>StorageLink 1.6.14-qol</h2><div class="sub">Manual · by Bartuc354</div><a class="" href="#storagelink">StorageLink</a><a class="" href="#documentation">Documentation</a><a class="" href="#install">Install</a><a class="l2" href="#checking-that-it-loaded-server-log">Checking that it loaded (server log)</a><a class="" href="#how-to-use">How to use</a><a class="l2" href="#retrieving-items">Retrieving items</a><a class="l2" href="#hub-access">Hub access</a><a class="l2" href="#commands">Commands</a><a class="l2" href="#permissions">Permissions</a><a class="" href="#configuration-storagelinkjson">Configuration (StorageLink.json)</a><a class="" href="#how-it-works">How it works</a><a class="" href="#building-from-source">Building from source</a><a class="" href="#known-limits-and-things-to-check-in-game">Known limits and things to check in game</a><a class="" href="#look-at-names-qol">Look-at names (QoL)</a><a class="" href="#changelog">Changelog</a></nav><main>
+<body><nav id="toc"><h2>StorageLink 1.7.2</h2><div class="sub">Manual · by Bartuc354</div><a class="" href="#storagelink">StorageLink</a><a class="" href="#documentation">Documentation</a><a class="" href="#install">Install</a><a class="l2" href="#checking-that-it-loaded-server-log">Checking that it loaded (server log)</a><a class="" href="#how-to-use">How to use</a><a class="l2" href="#retrieving-items">Retrieving items</a><a class="l2" href="#hub-access">Hub access</a><a class="l2" href="#commands">Commands</a><a class="l2" href="#permissions">Permissions</a><a class="" href="#configuration-storagelinkjson">Configuration (StorageLink.json)</a><a class="" href="#how-it-works">How it works</a><a class="" href="#building-from-source">Building from source</a><a class="" href="#known-limits-and-things-to-check-in-game">Known limits and things to check in game</a><a class="" href="#look-at-names-qol">Look-at names (QoL)</a><a class="" href="#changelog">Changelog</a></nav><main>
 <h1 id="storagelink">StorageLink</h1>
 <p>Made and owned by <strong>Bartuc354</strong>. All rights reserved.</p>
 <p>A hub chest that sorts whatever you put in it into nearby <strong>linked</strong> chests. It does the same job as AutoStorage, but it is built to stay cheap on busy servers:</p>
@@ -50,7 +50,7 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <li><strong>Look-at names (1.3.0-qol, 1.5.6-qol).</strong> When you look at a StorageLink Hub, Node or Master Hub, or a named linked chest (within 10 blocks), a small HUD label shows its name just below the crosshair. This is a quality-of-life fork of 1.3.5, not required for sorting or retrieval.</li>
 </ul>
 <p>The hub block reuses the vanilla Small Iron Chest model, texture and icon, so there is no custom art yet.</p>
-<p>Targets <strong>Hytale server 0.7.7</strong> (<code>ServerVersion &gt;=0.7.7 &lt;0.8.0</code>) on <strong>Java 25</strong>.</p>
+<p>Targets <strong>Hytale server 0.8.1</strong> (<code>ServerVersion &gt;=0.8.0 &lt;0.9.0</code>) on <strong>Java 25</strong>.</p>
 <hr />
 <h2 id="documentation">Documentation</h2>
 <p>Open these in a browser (they work offline):
@@ -58,8 +58,8 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 - <code>docs/StorageLink-Test-Plan.html</code> and <code>dist-qol/StorageLink-QoL-Test-Plan.html</code>: in-game test cases with Pass/Fail ticks and notes saved in your browser, plus an export button.
 - <code>docs/_gen/</code> holds the scripts that generate them (<code>python3 build_manual.py</code>, <code>python3 build_testplan.py</code>).</p>
 <h2 id="install">Install</h2>
-<p><strong>This is the QoL fork</strong> (git branch <code>qol/look-at-names</code>, plugin Version <code>1.6.14-qol</code>). It uses the same plugin id as the main line, <code>Bartuc354:StorageLink</code>. <strong>Replace</strong> <code>StorageLink-1.3.5.jar</code>, <code>StorageLink-1.6.13-QoL.jar</code>, or any older StorageLink jar with this jar; do not leave both in <code>mods/</code> or Hytale will load one and skip or conflict with the other.</p>
-<p><strong>Drop the bare jar, <code>StorageLink-1.6.14-QoL.jar</code>, directly into a <code>mods</code> folder.</strong> Do not put it in a subfolder, and do not unzip it. Hytale only loads plugin <code>.jar</code> files that sit directly in <code>mods/</code>. A folder inside <code>mods/</code> counts as an asset pack only if it has <code>manifest.json</code> at its own top level, so a folder that merely <em>contains</em> the jar is skipped.</p>
+<p><strong>This is the QoL fork</strong> (git branch <code>qol/look-at-names</code>, plugin Version <code>1.7.2</code>). It uses the same plugin id as the main line, <code>Bartuc354:StorageLink</code>. <strong>Replace</strong> <code>StorageLink-1.3.5.jar</code>, <code>StorageLink-1.6.13-QoL.jar</code>, or any older StorageLink jar with this jar; do not leave both in <code>mods/</code> or Hytale will load one and skip or conflict with the other.</p>
+<p><strong>Drop the bare jar, <code>StorageLink-1.7.2.jar</code>, directly into a <code>mods</code> folder.</strong> Do not put it in a subfolder, and do not unzip it. Hytale only loads plugin <code>.jar</code> files that sit directly in <code>mods/</code>. A folder inside <code>mods/</code> counts as an asset pack only if it has <code>manifest.json</code> at its own top level, so a folder that merely <em>contains</em> the jar is skipped.</p>
 <table>
 <thead>
 <tr>
@@ -70,11 +70,11 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <tbody>
 <tr>
 <td>Singleplayer world</td>
-<td><code>%AppData%\Hytale\UserData\Saves\&lt;world&gt;\mods\StorageLink-1.6.14-QoL.jar</code></td>
+<td><code>%AppData%\Hytale\UserData\Mods\StorageLink-1.7.2.jar</code></td>
 </tr>
 <tr>
 <td>Dedicated server</td>
-<td><code>&lt;server&gt;/mods/StorageLink-1.6.14-QoL.jar</code> (next to <code>HytaleServer.jar</code> and <code>config.json</code>)</td>
+<td><code>&lt;server&gt;/mods/StorageLink-1.7.2.jar</code> (next to <code>HytaleServer.jar</code> and <code>config.json</code>)</td>
 </tr>
 <tr>
 <td>- <strong>Singleplayer:</strong> mods are <strong>off by default</strong> for each world. After copying the jar, turn <strong>StorageLink</strong> on in that world's mod list, then load the world.</td>
@@ -96,8 +96,8 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 </table>
 <h3 id="checking-that-it-loaded-server-log">Checking that it loaded (server log)</h3>
 <ol>
-<li><code>- Bartuc354:StorageLink from path StorageLink-1.6.14-QoL.jar</code>: the jar was found.</li>
-<li><code>Loaded pack: Bartuc354:StorageLink from StorageLink-1.6.14-QoL.jar</code>: the asset pack (hub item) is registered.</li>
+<li><code>- Bartuc354:StorageLink from path StorageLink-1.7.2.jar</code>: the jar was found.</li>
+<li><code>Loaded pack: Bartuc354:StorageLink from StorageLink-1.7.2.jar</code>: the asset pack (hub item) is registered.</li>
 <li><code>Enabled plugin Bartuc354:StorageLink</code>, followed by <code>StorageLink started: N hub(s) known...</code>: the plugin is running.</li>
 <li>When the world closes: <code>StorageLink stopped cleanly in N ms ...</code>, then <code>Shut down plugin Bartuc354:StorageLink</code> and <code>Shutdown completed!</code>.</li>
 </ol>
@@ -527,7 +527,7 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <li><strong>Unloaded chunks.</strong> A chest whose chunk unloads is noticed the next time it is used, or by the validation slice. It then waits in a pending set until its chunk loads again.</li>
 </ul>
 <h2 id="building-from-source">Building from source</h2>
-<pre><code>./gradlew build      # compiles against com.hypixel.hytale:Server:0.7.7 from https://maven.hytale.com/release
+<pre><code>./gradlew build      # compiles against com.hypixel.hytale:Server:0.8.1 from https://maven.hytale.com/release
 ./gradlew dist       # copies build/libs/StorageLink-&lt;version&gt;.jar to dist/ (the only file to install)
 </code></pre>
 <p>You need JDK 25. Gradle downloads it automatically through the toolchain, or set <code>JAVA_HOME</code>.</p>
@@ -555,6 +555,97 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 </ul>
 <p>The exact on-screen placement uses verified UI tokens (<code>Anchor</code>, <code>LayoutMode: Middle</code>) the same way the retrieve screen centres its panel. If a game update changes how HUD documents honour <code>LayoutMode: Middle</code>, the label may sit a little higher, but it is kept small and away from the hotbar.</p>
 <h2 id="changelog">Changelog</h2>
+<h3 id="172-2026-12-14">1.7.2 (2026-12-14)</h3>
+<ul>
+<li><strong>Better item tooltips:</strong> hovering an item in the hub screen now shows its description and, for tools and weapons, durability (one value, or a range when you have several).</li>
+<li><strong>Wider hub screen:</strong> the item grid shows 12 items per row instead of 9.</li>
+<li><strong>Player slot tooltips:</strong> hovering an item in your inventory, hotbar or backpack on the hub screen also shows its category, description and durability.</li>
+<li><strong>Fix: Node title.</strong> The screen title now reads "StorageLink Node" when the hub is in Node mode.</li>
+<li><strong>Bigger player slots:</strong> inventory, hotbar and backpack slots on the hub screen are bigger, and the Deposit buttons are smaller.</li>
+<li><strong>Chest names, max 24 characters:</strong> the rename box is sized for a name, stops at 24 characters and says so. <code>/sl name</code> rejects names over 24 characters instead of cutting them off.</li>
+<li>Release jar is <code>StorageLink-1.7.2.jar</code> (replaces <code>StorageLink-1.7.1.jar</code> or any older StorageLink jar).</li>
+</ul>
+<h3 id="171-2026-12-13">1.7.1 (2026-12-13)</h3>
+<ul>
+<li><strong>Fix: workbenches missing hub items.</strong> A workbench next to a hub could miss items from linked chests just out of its own reach when another bench nearby (common in villages) could reach them. The hub now only hides a chest when the bench you have open already sees it.</li>
+<li><strong><code>/sl radius</code> outline is easier to see:</strong> bright yellow (orange for Master Hubs) with thick solid edges and see-through filled faces.</li>
+<li>Release jar is <code>StorageLink-1.7.1.jar</code> (replaces <code>StorageLink-1.7.0.jar</code> or any older StorageLink jar).</li>
+</ul>
+<h3 id="170-2026-12-11">1.7.0 (2026-12-11)</h3>
+<ul>
+<li><strong>Hytale Update 8 (<code>0.8.1</code>) compatibility:</strong> Updated <code>ServerVersion</code> to <code>&gt;=0.8.0 &lt;0.9.0</code> and compiled against <code>com.hypixel.hytale:Server:0.8.1</code>.</li>
+<li><strong>Fix: <code>/sl radius</code> wireframe outline on <code>0.8.1</code>:</strong> Updated <code>DisplayDebug</code> packet call for the new 8-argument <code>0.8.1</code> signature.</li>
+<li>Release jar is <code>StorageLink-1.7.0.jar</code> (replaces <code>StorageLink-1.6.14-QoL.jar</code> or any older StorageLink jar).</li>
+</ul>
+<h3 id="1614-qol">1.6.14-qol</h3>
+<ul>
+<li><strong>Hub access for other players.</strong> Owners and admins always have full access. For everyone else:</li>
+<li><strong>Hub inside a claim</strong> (Simple Claims or QuestLinesClaims): anyone the claim lets open chests at the hub can use it like the owner (take, deposit, sort, look up items).</li>
+<li><strong>Hub on unclaimed land, or no claim mod installed:</strong> only players on the hub's whitelist.</li>
+<li>Settings (radius, mode, fallback, Node mode, chest names, exclusions) and the whitelist stay owner-only.</li>
+<li><strong>Whitelist:</strong> <code>/sl trust add &lt;player&gt;</code>, <code>/sl trust remove &lt;player&gt;</code>, <code>/sl trust list</code> (nearest hub you own; the player must be online to be added). The retrieve screen has an owner-only <strong>Access</strong> button in the Chests header that opens a bar with a name field plus Add, Remove and Close. Up to 24 players per hub, saved on the hub block.</li>
+<li>Everyone else still gets "You don't have access to this hub."</li>
+</ul>
+<h3 id="1613-qol">1.6.13-qol</h3>
+<ul>
+<li>Using a hub you don't own (plain Use or Crouch + Use) now says "You don't have access to this hub." instead of showing that hub's info. Admins and owners are unchanged.</li>
+</ul>
+<h3 id="1612-qol">1.6.12-qol</h3>
+<ul>
+<li>New <code>/sl help</code> command opens an in-game help screen listing what the mod does and every <code>/sl</code> command. Anyone can use it.</li>
+</ul>
+<h3 id="1611-qol">1.6.11-qol</h3>
+<ul>
+<li>Linking is stricter: a block id must contain both <code>furniture</code> and <code>chest</code> (new <code>a&amp;b</code> syntax in <code>AllowIdContains</code>). Saved configs with the old defaults are upgraded automatically.</li>
+</ul>
+<h3 id="1610-qol">1.6.10-qol</h3>
+<ul>
+<li>Hubs link chests only by default (<code>AllowIdContains</code> is now just <code>chest</code>); crates, barrels and drawers are no longer linked. A saved config still holding the old default list is treated as chests only.</li>
+</ul>
+<h3 id="169-qol">1.6.9-qol</h3>
+<ul>
+<li>Fix: Simple Claims is only checked when the server actually enabled it. A jar disabled in the server config no longer refuses chests.</li>
+</ul>
+<h3 id="168-qol">1.6.8-qol</h3>
+<ul>
+<li>Diagnostics: the first 10 claim refusals are logged with the chest position, which claim mod refused, and what was checked.</li>
+</ul>
+<h3 id="167-qol">1.6.7-qol</h3>
+<ul>
+<li>QuestLinesClaims: removed the separate offline-owner rule. Only QuestLinesClaims' own check decides; with the hub owner offline, chests are allowed until the next online scan.</li>
+</ul>
+<h3 id="166-qol">1.6.6-qol</h3>
+<ul>
+<li>Fix (QuestLinesClaims): hubs refused chests a trusted player can open by hand. The online check now asks QuestLinesClaims the same question it asks when you open the block yourself (the block's use flag and block id), falling back to the plain container check.</li>
+</ul>
+<h3 id="165-qol">1.6.5-qol</h3>
+<ul>
+<li>Diagnostics: the scan log line now says how many chests claim rules refused, and the first failing claim-mod call is logged once with its cause (failed calls still refuse the chest).</li>
+</ul>
+<h3 id="164-qol">1.6.4-qol</h3>
+<ul>
+<li>Fix: a Hub switched to Node mode kept feeding workbenches. Node mode is now checked live: a Node shows nothing to benches, and turning Node off feeds benches again (reopen the bench).</li>
+</ul>
+<h3 id="163-qol">1.6.3-qol</h3>
+<ul>
+<li>Fix: hubs and Master Hubs hid linked chests sitting just outside a workbench's reach. The double-count skip is now measured from the actual bench blocks near the hub (vanilla search radius), not from the hub, so only chests the bench already sees by itself are skipped.</li>
+</ul>
+<h3 id="162-qol">1.6.2-qol</h3>
+<ul>
+<li>Fix: a regular Hub fed almost nothing to a nearby workbench. Chests within twice the bench search radius of the hub were skipped (to avoid double counting), which covered most of a 16-block hub. Now only chests within the bench radius + 1 of the hub are skipped. Keep the bench right next to the hub.</li>
+</ul>
+<h3 id="161-qol">1.6.1-qol</h3>
+<ul>
+<li>Removed the <code>RetrievalOpenOnCrouchUse</code> config option. Using a hub always opens the retrieve screen (hubs no longer store items, so there was nothing else for Use to open). <code>RetrievalEnabled</code> still turns retrieval off. Old config files that still have the key are fine; it is ignored.</li>
+</ul>
+<h3 id="160-qol">1.6.0-qol</h3>
+<ul>
+<li>Workbenches pull from hubs: a Hub or Master Hub next to a workbench lets it craft from all of the hub's linked chests (it counts as one chest toward the bench limit). Nothing can be stored in the hub, and breaking it drops nothing.</li>
+<li>Linked chests within twice the bench search radius of the hub are skipped, since the bench already sees them (no double counting). Hubs in Node mode don't feed benches; use the Master Hub.</li>
+<li>Config: <code>WorkbenchPassThrough</code> (default <code>true</code>).</li>
+<li>Reopen the workbench to refresh counts after chest contents change.</li>
+</ul>
+<p style="margin-top:40px;color:var(--muted)">Generated from the StorageLink 1.7.0 README.</p>
 <h3 id="156-qol-2026-11-19">1.5.6-qol (2026-11-19)</h3>
 <ul>
 <li>The Hub recipe is Workbench Tinkering <strong>tier 1</strong>; the Master Hub stays <strong>tier 2</strong>.</li>
@@ -589,7 +680,7 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <ul>
 <li><strong>Node mode:</strong> any StorageLink Hub can be switched to a Node with the owner-only <code>Node: Off/On</code> button in its retrieve screen (Chests header) or <code>/sl node [on|off]</code>. A Node still works as a normal hub.</li>
 <li><strong>Master Hub</strong> (<code>Furniture_StorageLink_Master</code>, Workbench Tinkering tier 2: 1 StorageLink Hub, 2 gold bars, 8 iron bars, 2 concentrated life essence). It finds your Nodes wirelessly within <code>MasterHorizontalRadius</code>/<code>MasterVerticalRadius</code> (default 32/16, caps 48/32, up to <code>MaxNodesPerMaster</code> = 16), using the hub list only (no block scans). It sorts into and retrieves from every Node's chests in one screen, with duplicates removed. <code>Rename</code> and <code>Exclude</code> on a Master change the owning Node.</li>
-<li><strong><code>/sl radius</code></strong> with no arguments prints the hub type, <code>±H/±V</code>, exact block bounds and the chest/Node count, and outlines the box for 10 seconds (teal for a hub, gold for a Master). <code>/sl radius &lt;h&gt; &lt;v&gt;</code> still sets the radius. <code>/sl info</code> shows Node and Master status.</li>
+<li><strong><code>/sl radius</code></strong> with no arguments prints the hub type, <code>±H/±V</code>, exact block bounds and the chest/Node count, and outlines the box for 10 seconds with thick edges and see-through filled faces (yellow for a hub, orange for a Master). <code>/sl radius &lt;h&gt; &lt;v&gt;</code> still sets the radius. <code>/sl info</code> shows Node and Master status.</li>
 <li>The look-at HUD labels Master Hubs and Nodes, which use the same chest model as a hub.</li>
 </ul>
 <h3 id="145-qol-2026-11-19">1.4.5-qol (2026-11-19)</h3>
@@ -606,11 +697,6 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <li><strong>Amount-bar highlight from main 1.3.3</strong>, following the 1.3.0 retrieve UI mockup as closely as Hytale <code>.ui</code> allows. The selected preset is a gold/amber fill (<code>#e8a93b</code>, <code>Common.ui</code> <code>@ColorGoldHighlight</code>) with dark text and a gold-dim frame; inactive presets stay dark and framed. A custom stepper clears the preset highlight and gold-highlights the number instead. A <strong>Taking:</strong> readout sits beside the bar. Category chips use the same gold-on / dark-off treatment. Active vs inactive is switched with verified <code>UICommandBuilder.set(...Visible)</code> (not a runtime <code>.Style</code> swap). The dedicated rename bar is unchanged.</li>
 <li>Look-at HUD labels and the 1.3.1-qol clear-after-break fix are unchanged. Manifest Version <code>1.4.3-qol</code>; jar <code>StorageLink-1.4.3-QoL.jar</code>. Replace <code>StorageLink-1.4.2-QoL.jar</code> or <code>StorageLink-1.3.3.jar</code>; do not install two StorageLink jars together.</li>
 </ul>
-<h3 id="133-2026-11-19">1.3.3 (2026-11-19)</h3>
-<ul>
-<li><strong>Amount bar is easier to read</strong>, following the 1.3.0 retrieve UI mockup as closely as Hytale <code>.ui</code> allows. The selected preset (<strong>1</strong>, <strong>16</strong>, <strong>64</strong>, <strong>Stack</strong>, <strong>All</strong>) is a gold/amber fill (<code>#e8a93b</code>, <code>Common.ui</code> <code>@ColorGoldHighlight</code>) with dark text and a gold-dim frame (<code>#b8862c</code>). Inactive presets are dark framed buttons (<code>#1e2c3a</code> fill, <code>#4a5d70</code> frame). When the custom stepper is in use, no preset looks selected; the stepper frame and the number itself go gold instead. A <strong>Taking:</strong> readout sits beside the bar. Category chips use the same gold-on / dark-off treatment. The old <code>&gt; 64</code> text prefix is gone.</li>
-<li>Active vs inactive is switched with <code>UICommandBuilder.set(...Visible)</code>, the same verified mechanism as the chest-list teal marker and AutoStorage's active tab badges. Styles are declared in the <code>.ui</code> file; <code>.Style</code> / <code>.Background</code> are not swapped at runtime (that path is not verified). Rename bar, search box, and <code>@Container</code> / <code>@HeaderSearch</code> are unchanged.</li>
-</ul>
 <h3 id="142-qol-2026-11-19">1.4.2-qol (2026-11-19)</h3>
 <ul>
 <li><strong>Dedicated rename bar from main 1.3.2</strong>, using the verified <code>Common.ui</code> <code>@TextField</code> template (<code>$C.@TextField #RenameInput</code>, with <code>Style</code>, <code>PlaceholderStyle</code>, <code>Background</code> and <code>Padding</code>). Click <strong>Rename</strong> on a chest tile; the bar opens under the title, pre-filled, with <strong>Save</strong> / <strong>Cancel</strong> / <strong>Clear</strong>. The search box is only a filter. The chest list is not rebuilt while the bar is open.</li>
@@ -625,6 +711,11 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <ul>
 <li><strong>QoL fork of 1.3.0:</strong> look-at HUD labels for named linked chests, on top of the 1.3.0 retrieve-screen controls (amount bar, sort, category chips, paged grid, deposit, inline per-tile rename) and fallback robustness. Same plugin id as main (<code>Bartuc354:StorageLink</code>); install this jar <em>instead of</em> <code>StorageLink-1.3.0.jar</code> (or any older StorageLink jar), not beside it. Manifest Version is <code>1.4.0-qol</code>. The jar filename is <code>StorageLink-1.4.0-QoL.jar</code>.</li>
 <li>Includes the 1.3.1-qol look-at clear fix: the label disappears after you break, unlink or unname the chest, including when it was the last named chest in the world, and also on hub break.</li>
+</ul>
+<h3 id="133-2026-11-19">1.3.3 (2026-11-19)</h3>
+<ul>
+<li><strong>Amount bar is easier to read</strong>, following the 1.3.0 retrieve UI mockup as closely as Hytale <code>.ui</code> allows. The selected preset (<strong>1</strong>, <strong>16</strong>, <strong>64</strong>, <strong>Stack</strong>, <strong>All</strong>) is a gold/amber fill (<code>#e8a93b</code>, <code>Common.ui</code> <code>@ColorGoldHighlight</code>) with dark text and a gold-dim frame (<code>#b8862c</code>). Inactive presets are dark framed buttons (<code>#1e2c3a</code> fill, <code>#4a5d70</code> frame). When the custom stepper is in use, no preset looks selected; the stepper frame and the number itself go gold instead. A <strong>Taking:</strong> readout sits beside the bar. Category chips use the same gold-on / dark-off treatment. The old <code>&gt; 64</code> text prefix is gone.</li>
+<li>Active vs inactive is switched with <code>UICommandBuilder.set(...Visible)</code>, the same verified mechanism as the chest-list teal marker and AutoStorage's active tab badges. Styles are declared in the <code>.ui</code> file; <code>.Style</code> / <code>.Background</code> are not swapped at runtime (that path is not verified). Rename bar, search box, and <code>@Container</code> / <code>@HeaderSearch</code> are unchanged.</li>
 </ul>
 <h3 id="132-2026-11-19">1.3.2 (2026-11-19)</h3>
 <ul>
@@ -712,73 +803,4 @@ ol,ul{padding-left:22px}li{margin:2px 0}
 <li>Admin caps: radius 16/8 (hard cap 32/16), 4 hubs per player, 2 per chunk, 64 chests per hub.</li>
 <li>Settings stored on the hub block, with no database.</li>
 <li>Commands: <code>link</code>, <code>info</code>, <code>radius</code>, <code>mode</code>, <code>fallback</code>, <code>rescan</code>, <code>stats</code>, <code>reload</code>.</li>
-</ul>
-<h3 id="1614-qol">1.6.14-qol</h3>
-<ul>
-<li><strong>Hub access for other players.</strong> Owners and admins always have full access. For everyone else:</li>
-<li><strong>Hub inside a claim</strong> (Simple Claims or QuestLinesClaims): anyone the claim lets open chests at the hub can use it like the owner (take, deposit, sort, look up items).</li>
-<li><strong>Hub on unclaimed land, or no claim mod installed:</strong> only players on the hub's whitelist.</li>
-<li>Settings (radius, mode, fallback, Node mode, chest names, exclusions) and the whitelist stay owner-only.</li>
-<li><strong>Whitelist:</strong> <code>/sl trust add &lt;player&gt;</code>, <code>/sl trust remove &lt;player&gt;</code>, <code>/sl trust list</code> (nearest hub you own; the player must be online to be added). The retrieve screen has an owner-only <strong>Access</strong> button in the Chests header that opens a bar with a name field plus Add, Remove and Close. Up to 24 players per hub, saved on the hub block.</li>
-<li>Everyone else still gets "You don't have access to this hub."</li>
-</ul>
-<h3 id="1613-qol">1.6.13-qol</h3>
-<ul>
-<li>Using a hub you don't own (plain Use or Crouch + Use) now says "You don't have access to this hub." instead of showing that hub's info. Admins and owners are unchanged.</li>
-</ul>
-<h3 id="1612-qol">1.6.12-qol</h3>
-<ul>
-<li>New <code>/sl help</code> command opens an in-game help screen listing what the mod does and every <code>/sl</code> command. Anyone can use it.</li>
-</ul>
-<h3 id="1611-qol">1.6.11-qol</h3>
-<ul>
-<li>Linking is stricter: a block id must contain both <code>furniture</code> and <code>chest</code> (new <code>a&amp;b</code> syntax in <code>AllowIdContains</code>). Saved configs with the old defaults are upgraded automatically.</li>
-</ul>
-<h3 id="1610-qol">1.6.10-qol</h3>
-<ul>
-<li>Hubs link chests only by default (<code>AllowIdContains</code> is now just <code>chest</code>); crates, barrels and drawers are no longer linked. A saved config still holding the old default list is treated as chests only.</li>
-</ul>
-<h3 id="169-qol">1.6.9-qol</h3>
-<ul>
-<li>Fix: Simple Claims is only checked when the server actually enabled it. A jar disabled in the server config no longer refuses chests.</li>
-</ul>
-<h3 id="168-qol">1.6.8-qol</h3>
-<ul>
-<li>Diagnostics: the first 10 claim refusals are logged with the chest position, which claim mod refused, and what was checked.</li>
-</ul>
-<h3 id="167-qol">1.6.7-qol</h3>
-<ul>
-<li>QuestLinesClaims: removed the separate offline-owner rule. Only QuestLinesClaims' own check decides; with the hub owner offline, chests are allowed until the next online scan.</li>
-</ul>
-<h3 id="166-qol">1.6.6-qol</h3>
-<ul>
-<li>Fix (QuestLinesClaims): hubs refused chests a trusted player can open by hand. The online check now asks QuestLinesClaims the same question it asks when you open the block yourself (the block's use flag and block id), falling back to the plain container check.</li>
-</ul>
-<h3 id="165-qol">1.6.5-qol</h3>
-<ul>
-<li>Diagnostics: the scan log line now says how many chests claim rules refused, and the first failing claim-mod call is logged once with its cause (failed calls still refuse the chest).</li>
-</ul>
-<h3 id="164-qol">1.6.4-qol</h3>
-<ul>
-<li>Fix: a Hub switched to Node mode kept feeding workbenches. Node mode is now checked live: a Node shows nothing to benches, and turning Node off feeds benches again (reopen the bench).</li>
-</ul>
-<h3 id="163-qol">1.6.3-qol</h3>
-<ul>
-<li>Fix: hubs and Master Hubs hid linked chests sitting just outside a workbench's reach. The double-count skip is now measured from the actual bench blocks near the hub (vanilla search radius), not from the hub, so only chests the bench already sees by itself are skipped.</li>
-</ul>
-<h3 id="162-qol">1.6.2-qol</h3>
-<ul>
-<li>Fix: a regular Hub fed almost nothing to a nearby workbench. Chests within twice the bench search radius of the hub were skipped (to avoid double counting), which covered most of a 16-block hub. Now only chests within the bench radius + 1 of the hub are skipped. Keep the bench right next to the hub.</li>
-</ul>
-<h3 id="161-qol">1.6.1-qol</h3>
-<ul>
-<li>Removed the <code>RetrievalOpenOnCrouchUse</code> config option. Using a hub always opens the retrieve screen (hubs no longer store items, so there was nothing else for Use to open). <code>RetrievalEnabled</code> still turns retrieval off. Old config files that still have the key are fine; it is ignored.</li>
-</ul>
-<h3 id="160-qol">1.6.0-qol</h3>
-<ul>
-<li>Workbenches pull from hubs: a Hub or Master Hub next to a workbench lets it craft from all of the hub's linked chests (it counts as one chest toward the bench limit). Nothing can be stored in the hub, and breaking it drops nothing.</li>
-<li>Linked chests within twice the bench search radius of the hub are skipped, since the bench already sees them (no double counting). Hubs in Node mode don't feed benches; use the Master Hub.</li>
-<li>Config: <code>WorkbenchPassThrough</code> (default <code>true</code>).</li>
-<li>Reopen the workbench to refresh counts after chest contents change.</li>
-</ul>
-<p style="margin-top:40px;color:var(--muted)">Generated from the StorageLink 1.6.14-qol README.</p></main></body></html>
+</ul></main></body></html>
